@@ -29,10 +29,9 @@ body.tw-detox-featured-disabled .front-page-carousel {
   display: none !important;
 }
 
-/* Also hide the carousel navigation controls */
-body.tw-detox-featured-disabled .front-page-carousel + div {
-  display: none !important;
-}
+/* The .front-page-carousel container includes nav buttons and the video player,
+   so hiding it is sufficient. No adjacent sibling rule needed — the next sibling
+   is the Main Content region which must stay visible independently. */
 
 /* ===== HIDE HOMEPAGE STREAMS (non-followed) ===== */
 /* Handled by JS only — the [aria-label="Main Content"] selector matches on

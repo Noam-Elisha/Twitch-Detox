@@ -123,31 +123,19 @@
     if (!settings.disableFeaturedStream) return;
     if (!isHomePage()) return;
 
-    // The carousel auto-plays a featured stream
+    // The .front-page-carousel container holds nav buttons + video player.
+    // CSS hides it via body class; JS also pauses videos to stop background playback.
     const carousel = document.querySelector(".front-page-carousel");
-    if (carousel && carousel.style.display !== "none") {
-      carousel.style.display = "none";
-      // Also pause any video elements inside
-      carousel.querySelectorAll("video").forEach((v) => {
-        v.pause();
-        v.muted = true;
-        v.removeAttribute("src");
-        v.load();
-      });
-    }
+    if (!carousel) return;
+    if (carousel.dataset.twDetoxPaused) return;
+    carousel.dataset.twDetoxPaused = "true";
 
-    // Hide carousel navigation (Previous/Next buttons container)
-    // It's the sibling div right after the carousel
-    if (carousel && carousel.nextElementSibling) {
-      const nav = carousel.nextElementSibling;
-      // Check if it contains navigation buttons
-      if (
-        nav.querySelector('button[aria-label*="Previous"]') ||
-        nav.querySelector('button[aria-label*="Next"]')
-      ) {
-        nav.style.display = "none";
-      }
-    }
+    carousel.querySelectorAll("video").forEach((v) => {
+      v.pause();
+      v.muted = true;
+      v.removeAttribute("src");
+      v.load();
+    });
   }
 
   // --- Feature: Hide non-followed homepage streams ---
@@ -545,7 +533,7 @@
     const mainContent = document.querySelector('[aria-label="Main Content"]');
     if (mainContent) mainContent.style.display = "";
     const carousel = document.querySelector(".front-page-carousel");
-    if (carousel) carousel.style.display = "";
+    if (carousel) delete carousel.dataset.twDetoxPaused;
   }
 
   // --- Init ---

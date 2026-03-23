@@ -1,0 +1,199 @@
+/* Twitch Detox - CSS Rules
+   Instant hiding before JS runs, preventing flash of unwanted content.
+   JS adds/removes body classes based on user settings. */
+
+/* ===== HIDE SIDEBAR RECOMMENDED/LIVE CHANNELS ===== */
+/* Hide all side-nav-section groups EXCEPT "Followed Channels" */
+body.tw-detox-sidebar-recs-disabled .side-nav-section[role="group"][aria-label="Recommended Channels"],
+body.tw-detox-sidebar-recs-disabled .side-nav-section[role="group"][aria-label="Recommended Categories"],
+body.tw-detox-sidebar-recs-disabled .side-nav-section[role="group"][aria-label="Live Channels"],
+body.tw-detox-sidebar-recs-disabled .side-nav-section[role="group"][aria-label="Viewers Also Watch"],
+body.tw-detox-sidebar-recs-disabled .side-nav-section[role="group"][aria-label="Similar Channels"],
+body.tw-detox-sidebar-recs-disabled .side-nav-section[role="group"][aria-label="Popular Channels"] {
+  display: none !important;
+}
+
+/* Also hide the collapsed versions (data-a-target selectors) */
+body.tw-detox-sidebar-recs-disabled [data-a-target="side-nav-header-collapsed"]:not([aria-label*="Followed"]) {
+  display: none !important;
+}
+
+/* Hide "Show More" button under recommended channels */
+body.tw-detox-sidebar-recs-disabled .side-nav-section[role="group"][aria-label="Recommended Channels"] ~ [data-a-target="side-nav-show-more-button"],
+body.tw-detox-sidebar-recs-disabled .side-nav-section[role="group"][aria-label="Live Channels"] ~ [data-a-target="side-nav-show-more-button"] {
+  display: none !important;
+}
+
+/* ===== HIDE FEATURED/AUTO-PLAY STREAM ===== */
+body.tw-detox-featured-disabled .front-page-carousel {
+  display: none !important;
+}
+
+/* Also hide the carousel navigation controls */
+body.tw-detox-featured-disabled .front-page-carousel + div {
+  display: none !important;
+}
+
+/* ===== HIDE HOMEPAGE STREAMS (non-followed) ===== */
+/* Handled by JS only — the [aria-label="Main Content"] selector matches on
+   channel pages too, so we cannot safely hide it with a global CSS rule.
+   JS checks isHomePage() before hiding. */
+
+/* ===== HIDE CATEGORIES ===== */
+/* Handled by JS since categories are mixed into the main content */
+
+/* ===== FRICTION OVERLAY ===== */
+#tw-detox-friction-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: #0E0E10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.8s ease-out;
+}
+
+#tw-detox-friction-overlay.tw-detox-friction-fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tw-detox-friction-content {
+  text-align: center;
+  color: #EFEFF1;
+  font-family: 'Inter', 'Roobert', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  max-width: 400px;
+  padding: 40px;
+}
+
+.tw-detox-friction-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+.tw-detox-friction-title {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.tw-detox-friction-subtitle {
+  font-size: 16px;
+  color: #ADADB8;
+  margin-bottom: 32px;
+  line-height: 1.5;
+}
+
+.tw-detox-friction-bar-track {
+  width: 100%;
+  height: 6px;
+  background: #2F2F35;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.tw-detox-friction-bar-fill {
+  width: 0%;
+  height: 100%;
+  background: #9146FF;
+  border-radius: 3px;
+}
+
+.tw-detox-friction-time {
+  font-size: 14px;
+  color: #7B7B8B;
+}
+
+/* ===== SLIDER PUZZLE CAPTCHA ===== */
+.tw-detox-captcha-canvas-wrap {
+  position: relative;
+  width: 320px;
+  height: 180px;
+  margin: 0 auto 16px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.5);
+  user-select: none;
+}
+
+.tw-detox-captcha-canvas-wrap canvas {
+  display: block;
+}
+
+.tw-detox-captcha-slider-track {
+  position: relative;
+  width: 320px;
+  height: 44px;
+  margin: 0 auto;
+  background: #18181B;
+  border-radius: 22px;
+  border: 1px solid #2F2F35;
+  overflow: hidden;
+  user-select: none;
+}
+
+.tw-detox-captcha-slider-thumb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  background: #9146FF;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  z-index: 2;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px rgba(145, 70, 255, 0.3);
+}
+
+.tw-detox-captcha-slider-thumb:hover {
+  background: #A970FF;
+  box-shadow: 0 2px 12px rgba(145, 70, 255, 0.5);
+}
+
+.tw-detox-captcha-thumb-active {
+  cursor: grabbing !important;
+  background: #A970FF !important;
+  box-shadow: 0 2px 16px rgba(145, 70, 255, 0.6) !important;
+}
+
+.tw-detox-captcha-slider-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: #7B7B8B;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  padding-left: 20px;
+  letter-spacing: 0.3px;
+}
+
+.tw-detox-captcha-status {
+  margin-top: 10px;
+  font-size: 14px;
+  min-height: 20px;
+  text-align: center;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+@keyframes tw-detox-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+.tw-detox-captcha-shake {
+  animation: tw-detox-shake 0.4s ease !important;
+}
